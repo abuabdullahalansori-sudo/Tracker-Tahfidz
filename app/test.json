@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "step": "move",
+      "passed": true,
+      "detail": "Successfully navigated through all 6 main tabs: Beranda, Tracker Hafalan, Tugas & Rekaman, Games Hafalan, Dashboard Wali, Setting Admin."
+    },
+    {
+      "step": "act",
+      "passed": true,
+      "detail": "Input score form, voice recorder Web Audio API, quiz mini-games, dark mode toggle, and PIN auth working."
+    },
+    {
+      "step": "hud",
+      "passed": true,
+      "detail": "Rendered school vector logo, class progress bars, Islamic Mumtaz predicates, and parent report card."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "Mumtaz Score Min",
+      "group": "grading",
+      "value": 90,
+      "unit": "points",
+      "source": "user request"
+    },
+    {
+      "name": "Jayyid Jiddan Score Min",
+      "group": "grading",
+      "value": 80,
+      "unit": "points",
+      "source": "user request"
+    },
+    {
+      "name": "Jayyid Score Min",
+      "group": "grading",
+      "value": 70,
+      "unit": "points",
+      "source": "user request"
+    },
+    {
+      "name": "Maqbul Score Min",
+      "group": "grading",
+      "value": 60,
+      "unit": "points",
+      "source": "user request"
+    },
+    {
+      "name": "Admin Default PIN",
+      "group": "auth",
+      "value": "1234",
+      "source": "user request"
+    },
+    {
+      "name": "Carousel Autoplay Speed",
+      "group": "ui",
+      "value": 5000,
+      "unit": "ms",
+      "estimated": true
+    },
+    {
+      "name": "Quiz Points Per Correct Answer",
+      "group": "games",
+      "value": 20,
+      "unit": "points",
+      "estimated": true
+    }
+  ]
+}
