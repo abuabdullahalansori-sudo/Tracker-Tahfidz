@@ -514,6 +514,69 @@ body[data-role=parent] #tab-tugas>div>div:first-child,body[data-role=guest] #tab
 .entry-brand{text-align:center;margin-bottom:24px}.entry-brand img{width:64px;height:64px;object-fit:contain;background:white;border-radius:50%;padding:3px;margin:0 auto 12px;border:2px solid #d8b65c}.entry-kicker{font-size:12px;letter-spacing:.09em;color:#f4d78b;font-weight:600}.entry-title{font-size:clamp(24px,5vw,28px);font-weight:700;line-height:1.25;margin:8px 0}.entry-sub{font-size:14px;color:#c2d5cd;line-height:1.55}.entry-field{display:block;margin:14px 0 5px;font-size:14px;font-weight:500}#entryGate input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;background:#102a26!important;color:#fff!important;border:1px solid #658379!important;border-radius:12px;font-size:16px}#entryGate input::placeholder{color:#a8c0b7;opacity:1}#entryGate button{min-height:44px;min-width:44px;transform:none!important;border-radius:12px;font-size:14px;font-weight:600;padding:11px 15px;transition:background .16s var(--entry-ease),opacity .16s}#entryGate button:focus-visible,#entryGate input:focus-visible{outline:2px solid #f4d78b!important;outline-offset:3px}.entry-primary{width:100%;background:#047857;color:white;margin-top:20px}.entry-primary:hover{background:#065f46}.entry-secondary{width:100%;background:transparent;border:1px solid #658379;color:#e0eee8;margin-top:10px}.entry-secondary:hover{background:#23483e}#entryGate button:disabled{opacity:.55;cursor:not-allowed}.entry-status{font-size:13px;line-height:1.5;color:#f4d78b;margin-top:14px;overflow-wrap:anywhere}.entry-foot{font-size:12px;text-align:center;color:#bfd1c9;margin-top:18px;line-height:1.5}.entry-splash{text-align:center;width:min(100%,350px);animation:entryAppear .55s var(--entry-ease) both}.entry-art{width:min(210px,65vw);margin:24px auto;animation:entryAppear .65s .12s var(--entry-ease) both}.entry-art svg{width:100%;height:auto;display:block}.entry-splash .entry-secondary{width:auto}.entry-school{overflow-wrap:anywhere}.entry-splash h1{font-size:clamp(27px,7vw,36px);font-weight:700;line-height:1.2}@keyframes entryAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#entryGate,#entryGate *{animation:none!important;transition:none!important}}@media print{#entryGate{display:none!important}}
 </style>
+<style id="xMotionCss">
+/* =====================================================================
+   ANIMASI TAMBAHAN — hanya transform/opacity (GPU). Tidak mengubah warna/ukuran/tata letak.
+   ===================================================================== */
+:root{--xm-ease:cubic-bezier(.22,1,.36,1)}
+@property --xr{syntax:'<percentage>';inherits:false;initial-value:0%}
+
+/* ---------- 1. Keluar dari #entryGate: iris terbuka + kartu memudar halus ---------- */
+@keyframes xmIris{from{--xr:0%}to{--xr:135%}}
+@keyframes xmCardOut{to{opacity:0;transform:translate3d(0,-10px,0) scale(1.035);filter:blur(5px)}}
+#entryGate.entry-leaving{opacity:1!important;transition:none!important;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,transparent var(--xr),#000 calc(var(--xr) + 16%));
+          mask-image:radial-gradient(circle at 50% 45%,transparent var(--xr),#000 calc(var(--xr) + 16%));
+  animation:xmIris .62s var(--xm-ease) forwards}
+#entryGate.entry-leaving .entry-card,#entryGate.entry-leaving .entry-splash{animation:xmCardOut .36s var(--xm-ease) forwards}
+/* konten utama muncul bertahap saat gerbang menutup */
+@keyframes xmRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes xmDown{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
+@keyframes xmSideIn{from{opacity:0;transform:translate3d(-14px,0,0)}to{opacity:1;transform:none}}
+html.xm-reveal body>header{animation:xmDown .5s var(--xm-ease) .05s backwards}
+html.xm-reveal main{animation:xmRise .55s var(--xm-ease) .14s backwards}
+html.xm-reveal #bottomNav{animation:xmRise .5s var(--xm-ease) .24s backwards}
+html.xm-reveal #roleSidebar:not([hidden]){animation:xmSideIn .55s var(--xm-ease) .1s backwards}
+html.xm-reveal #roleDrawerBtn:not([hidden]){animation:xmRise .45s var(--xm-ease) .3s backwards}
+
+/* ---------- 3a. Admin: sidebar & drawer ---------- */
+@keyframes xmItem{from{opacity:0;transform:translate3d(-10px,0,0)}to{opacity:1;transform:none}}
+@keyframes xmFade{from{opacity:0}to{opacity:1}}
+@keyframes xmPanel{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+#roleSidebar{will-change:transform}
+#roleSidebar.xm-open #roleSideLinks>*,#roleSidebar.xm-open>button{animation:xmItem .42s var(--xm-ease) both}
+#roleSidebar.xm-open #roleSideLinks>:nth-child(1){animation-delay:.04s}#roleSidebar.xm-open #roleSideLinks>:nth-child(2){animation-delay:.07s}
+#roleSidebar.xm-open #roleSideLinks>:nth-child(3){animation-delay:.10s}#roleSidebar.xm-open #roleSideLinks>:nth-child(4){animation-delay:.13s}
+#roleSidebar.xm-open #roleSideLinks>:nth-child(5){animation-delay:.16s}#roleSidebar.xm-open #roleSideLinks>:nth-child(6){animation-delay:.19s}
+#roleSidebar.xm-open #roleSideLinks>:nth-child(7){animation-delay:.22s}#roleSidebar.xm-open #roleSideLinks>:nth-child(8){animation-delay:.25s}
+#roleSidebar.xm-open #roleSideLinks>:nth-child(n+9){animation-delay:.28s}
+@media(max-width:1023px){
+  #roleSidebar{transition:transform .46s var(--xm-ease)!important}
+  #roleBackdrop{display:block!important;opacity:0;pointer-events:none;transition:opacity .32s var(--xm-ease)}
+  body.role-drawer-open #roleBackdrop{opacity:1;pointer-events:auto;animation:none}
+  body:not(.is-admin) #roleBackdrop{display:none!important}
+}
+/* ---------- 3b. Admin: indikator aktif yang bergeser + respons klik ---------- */
+#roleSidebar{position:fixed}
+#roleSideInd{position:absolute;left:0;top:0;width:0;height:0;border-radius:10px;background:#047857;pointer-events:none;z-index:0;opacity:0;transform:translate3d(0,0,0);will-change:transform}
+#roleSideInd.on{opacity:1}#roleSideInd.ready{transition:transform .38s var(--xm-ease),height .38s var(--xm-ease),opacity .2s}
+#roleSideLinks{position:relative;z-index:1}#roleSidebar>button{position:relative;z-index:1}
+#roleSideLinks button[aria-current=page]{background:transparent!important}
+#roleSidebar button{transition:background-color .2s ease,color .2s ease,opacity .2s ease}
+#roleSidebar button:active{background:rgba(255,255,255,.14)!important;transform:none}
+body.is-admin .sub-tab-btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+body.is-admin .sub-tab-btn:active{filter:brightness(.94)}
+/* ---------- 3c. Admin: panel & sub-tab muncul halus ---------- */
+#adminPanelBox:not(.hidden){animation:xmPanel .42s var(--xm-ease) both}
+.adm-pane:not(.hidden){animation:xmPanel .32s var(--xm-ease) both}
+#roleAdminStats>*{animation:xmPanel .45s var(--xm-ease) both}
+#roleAdminStats>:nth-child(2){animation-delay:.06s}#roleAdminStats>:nth-child(3){animation-delay:.12s}#roleAdminStats>:nth-child(4){animation-delay:.18s}#roleAdminStats>:nth-child(n+5){animation-delay:.22s}
+@media(prefers-reduced-motion:reduce){
+  #entryGate.entry-leaving,#entryGate.entry-leaving *{animation:none!important;-webkit-mask-image:none;mask-image:none}
+  html.xm-reveal *,#roleSidebar *,#adminPanelBox,.adm-pane,#roleAdminStats>*{animation:none!important}
+  #roleSidebar,#roleBackdrop,#roleSideInd{transition:none!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
 <div id="entryGate" role="dialog" aria-modal="true" aria-label="Masuk Tracker Hafalan">
@@ -533,7 +596,7 @@ body[data-role=parent] #tab-tugas>div>div:first-child,body[data-role=guest] #tab
 
 <aside id="roleSidebar" aria-label="Navigasi admin" class="no-print" hidden>
 <button class="role-side-toggle" onclick="document.body.classList.toggle('role-collapsed')" aria-label="Perkecil sidebar">☰ <span>Admin sekolah</span></button>
-<div id="roleSideLinks"></div><button onclick="logoutAdmin()">↪ <span>Keluar</span></button></aside>
+<span id="roleSideInd" aria-hidden="true"></span><div id="roleSideLinks"></div><button onclick="logoutAdmin()">↪ <span>Keluar</span></button></aside>
 <button id="roleDrawerBtn" class="no-print" onclick="document.body.classList.toggle('role-drawer-open')" aria-label="Buka menu admin" hidden>☰</button>
 <button id="roleBackdrop" onclick="document.body.classList.remove('role-drawer-open')" aria-label="Tutup menu admin" hidden></button>
     <!-- ============ HEADER ============ -->
@@ -1751,7 +1814,7 @@ const firebaseConfig = {
             FB.ready = true;
             authM.onAuthStateChanged(FB.auth, async (user) => {
                 entryAuthStart();
-                const seq = ++roleEpoch; ['inputModal','extModal','lightbox','welcomeModal'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden');}); if(typeof discardRecording==='function' && recordedBlob)discardRecording(); FB.user = user; activeRole = "guest"; roleIds = []; isAdminLoggedIn = false; appData = []; ABS = {}; xLoaded = false; xME = null; clearTimeout(xT); xDirty.clear(); Object.keys(xLoadedM).forEach(k => delete xLoadedM[k]);
+                const seq = ++roleEpoch; sharedProgress=[]; sharedState="loading"; clearInterval(sharedTimer); ['inputModal','extModal','lightbox','welcomeModal'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden');}); if(typeof discardRecording==='function' && recordedBlob)discardRecording(); FB.user = user; activeRole = "guest"; roleIds = []; isAdminLoggedIn = false; appData = []; ABS = {}; xLoaded = false; xME = null; clearTimeout(xT); xDirty.clear(); Object.keys(xLoadedM).forEach(k => delete xLoadedM[k]);
                 let ok = false;
                 if (user) {
                     ok = await fbCheckAdmin(user.uid); if (seq !== roleEpoch) return;
@@ -1768,7 +1831,7 @@ const firebaseConfig = {
                 appConfig = defaultShared(); privateNotes=[]; fbWatchSharedConfig();
                 updateAuthUI(); roleUI();
                 switchTab(ok ? 'adminhome' : activeRole === 'parent' ? 'dashboard' : 'beranda');
-                if (ok) await xCloudLoad(seq); else if (activeRole !== 'guest') await loadPrivate(seq);
+                if (ok) await xCloudLoad(seq); else if (activeRole !== 'guest') { await loadPrivate(seq); await loadSharedProgress(); if(seq===roleEpoch) sharedTimer=setInterval(()=>loadSharedProgress(),60000); }
                 if (seq !== roleEpoch) return; refreshAllUI(); roleUI(); renderAdminHome(); entryAuthDone();
             });
             // Konfigurasi dimuat setelah role diketahui.
@@ -2014,6 +2077,7 @@ const firebaseConfig = {
     }
 
     function renderTracker() {
+        if (activeRole === "student" || activeRole === "parent") return renderSharedTracker();
         const selectedClass = document.getElementById('filterClass').value || 'all';
         const selectedJuz = document.getElementById('filterJuz').value || 'all';
         const kw = document.getElementById('searchStudent').value.toLowerCase().trim();
@@ -3487,6 +3551,7 @@ function xWeek() {   // poin mingguan = poin sekarang − poin saat Senin minggu
 function xSetRk(k, v) { RK[k] = v; xRank(); }
 function xAv(s, cls) { return `<div class="${cls} rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold flex-shrink-0">${esc((s.name || '?')[0].toUpperCase())}</div>`; }
 function xRank() {
+    if (activeRole === "student" || activeRole === "parent") return renderSharedRank();
     const el = $('xRank'); if (!el) return;
     const w = xWeek(), wk = RK.per === 'week';
     const L = appData.filter(s => RK.cls === 'all' || s.classGrade == RK.cls).map(s => { const b = w.base[s.id] || { p: 0, s: 0 }; return { s, p: wk ? xTot(s) - b.p : xTot(s), k: wk ? Math.floor(xTot(s) / 30) - Math.floor(b.p / 30) : Math.floor(xTot(s) / 30) }; })
@@ -3633,6 +3698,7 @@ async function xScoresLoad() {
 }
 
 async function xRankLive(manual) {
+    if (activeRole === "student" || activeRole === "parent") { await loadSharedProgress(manual); return; }
     const ch = await xScoresLoad(); if (ch || manual) { xRank(); if (manual) showToast('Papan peringkat diperbarui.', 'success'); }
     clearInterval(xRI); xRI = setInterval(() => { const t = $('tab-peringkat'); if (!t || t.classList.contains('hidden')) clearInterval(xRI); else xRankLive(); }, 60000);
 }
@@ -3883,8 +3949,27 @@ function xResetGo() {
 </script>
 <script>
 let activeRole='guest', roleIds=[], roleEpoch=0, privateNotes=[];
+
+let sharedProgress=[], sharedState='loading', sharedTimer;
+const canSeeShared=()=>['student','parent'].includes(activeRole);
+async function publishSharedProgress(){
+ if(!xCan())throw new Error('Admin belum siap');
+ const {doc,collection,getDocs,writeBatch,serverTimestamp}=FB.m.fsM;
+ const existing=await getDocs(collection(FB.db,'schoolProgress'));
+ const ids=new Set(appData.map(st=>st.id)); const ops=[];
+ const w=xWeek();
+ for(const st of appData){const first=String(st.name||'Santri').trim().split(/\s+/); const name=first[0]+(first.length>1?' '+first.slice(1).map(x=>x[0]+'.').join(' '):'');
+ ops.push(['set',st.id,{name,classGrade:Number(st.classGrade),target:classProgress(st),juz:Object.fromEntries([26,27,28,29,30].map(j=>[j,juzProgress(st,j)])),weekStart:w.start,weekBase:w.base[st.id]?.p??null,updatedAt:serverTimestamp()}]);}
+ existing.forEach(d=>{if(!ids.has(d.id))ops.push(['delete',d.id]);});
+ for(let i=0;i<ops.length;i+=400){const b=writeBatch(FB.db);for(const [op,id,v] of ops.slice(i,i+400)){const r=doc(FB.db,'schoolProgress',id);if(op==='set')b.set(r,v);else b.delete(r);}await b.commit();}
+}
+async function loadSharedProgress(manual=false){if(!canSeeShared()||!FB.ready)return;const seq=roleEpoch;try{const {collection,getDocs}=FB.m.fsM;const [p,q]=await Promise.all([getDocs(collection(FB.db,'schoolProgress')),getDocs(collection(FB.db,'scores'))]);if(seq!==roleEpoch)return;const scores=new Map(q.docs.map(d=>[d.id,d.data()]));sharedProgress=p.docs.map(d=>({...d.data(),id:d.id,points:Number(scores.get(d.id)?.points||0)+Number(scores.get(d.id)?.taskPoints||0)}));sharedState='ready';if(manual)showToast('Peringkat diperbarui.','success');}catch(e){if(seq!==roleEpoch)return;sharedState='error';if(manual)showToast('Ringkasan belum dapat dimuat.','error');}if(currentTab==='tracker')renderSharedTracker();if(currentTab==='peringkat')renderSharedRank();}
+function sharedMessage(){return sharedState==='loading'?'Memuat ringkasan…':sharedState==='error'?'Ringkasan belum dapat dimuat. Hubungi admin atau coba segarkan.':'Belum ada ringkasan yang dipublikasikan admin.';}
+function renderSharedTracker(){const box=$('studentListContainer'), cls=$('filterClass').value||'all', juz=$('filterJuz').value||'all', kw=$('searchStudent').value.toLowerCase().trim();$('curriculumBannerText').textContent='Semangat menghafal bersama! Ringkasan capaian seluruh santri.';const list=sharedProgress.filter(r=>(cls==='all'||String(r.classGrade)===cls)&&(!kw||String(r.name).toLowerCase().includes(kw))).sort((a,b)=>a.classGrade-b.classGrade||a.name.localeCompare(b.name));box.innerHTML=list.length?list.map(r=>{const p=juz==='all'?r.target:r.juz?.[juz];if(!p)return '';const pct=Math.max(0,Math.min(100,Number(p.percent)||0));return `<article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 p-5 space-y-3"><h4 class="font-semibold text-base">${esc(r.name)}</h4><p class="text-sm">Kelas ${esc(String(r.classGrade))} · ${juz==='all'?'Target kelas':'Juz '+esc(juz)}</p><div class="flex justify-between text-sm"><span>${Number(p.done)||0} / ${Number(p.total)||0} materi</span><strong>${pct}%</strong></div><div class="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width:${pct}%"></div></div>${roleIds.includes(r.id)?'<button class="role-action" onclick="switchTab(&#39;dashboard&#39;)">Lihat perkembangan pribadi</button>':''}</article>`;}).join(''):`<p class="col-span-full p-5">${esc(sharedProgress.length?'Tidak ada hasil pencarian.':sharedMessage())}</p>`;}
+function renderSharedRank(){const box=$('xRank');const week=RK.per==='week', d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));const ws=xdate(d);const list=sharedProgress.filter(r=>RK.cls==='all'||String(r.classGrade)===String(RK.cls)).filter(r=>!week||(r.weekStart===ws&&r.weekBase!==null)).map(r=>({...r,p:week?r.points-r.weekBase:r.points})).sort((a,b)=>b.p-a.p||a.name.localeCompare(b.name));box.innerHTML=`<div class="flex flex-wrap gap-2"><button class="role-action" onclick="xSetRk('per','all')">Semua waktu</button><button class="role-action" onclick="xSetRk('per','week')">Minggu ini</button><select class="${XIN}" onchange="xSetRk('cls',this.value)"><option value="all">Semua kelas</option>${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${String(RK.cls)===String(g)?'selected':''}>Kelas ${g}</option>`).join('')}</select><button class="role-action" onclick="loadSharedProgress(true)">Segarkan</button></div><p class="text-sm">${week?'Poin minggu ini (berdasarkan snapshot admin).':'Poin seluruh waktu.'} Setiap usaha menghafal berarti!</p>${list.length?list.map((r,i)=>`<div class="flex items-center gap-3 rounded-2xl border border-emerald-700/30 p-3 bg-white dark:bg-slate-900"><strong class="text-emerald-700 dark:text-emerald-300">${i<3?['🥇','🥈','🥉'][i]:i+1}</strong><div class="flex-1 min-w-0"><p class="font-semibold break-words">${esc(r.name)}</p><p class="text-sm">Kelas ${esc(String(r.classGrade))}</p></div><strong>${r.p.toLocaleString('id-ID')} poin</strong></div>`).join(''):`<p class="p-4">${esc(sharedProgress.length?(week?'Snapshot minggu ini belum tersedia.':'Tidak ada hasil.'):sharedMessage())}</p>`}`;}
+
 async function publishPublic(){if(!requireAdmin())return;const {doc,setDoc,serverTimestamp}=FB.m.fsM;const data=sharedPayload();data.taskNotes=data.taskNotes.filter(n=>n.aud==='public'&&n.grade==='all');await setDoc(doc(FB.db,'appConfig','public'),{...data,updatedAt:serverTimestamp(),updatedBy:FB.user.uid});}
-function allowedTabs(){return ({guest:['beranda','setting'],student:['beranda','tracker','tugas','games','dashboard','setting'],parent:['beranda','dashboard','tracker','tugas','setting'],admin:['adminhome','beranda','tracker','tugas','games','peringkat','absensi','murid','dashboard','setting']})[activeRole];}
+function allowedTabs(){return ({guest:['beranda','setting'],student:['beranda','tracker','tugas','games','peringkat','dashboard','setting'],parent:['beranda','dashboard','tracker','tugas','peringkat','setting'],admin:['adminhome','beranda','tracker','tugas','games','peringkat','absensi','murid','dashboard','setting']})[activeRole];}
 const roleGroups=[['Dashboard',[['adminhome','▦','Ringkasan']]],['Akademik',[['murid','♙','Data siswa & kelas'],['tracker','▤','Target & penilaian'],['absensi','✓','Absensi']]],['Tugas',[['tugas','♫','Setoran & catatan']]],['Konten',[['setting','⚙','Pengaturan konten'],['beranda','⌂','Pratinjau beranda'],['games','◇','Games']]],['Laporan',[['dashboard','▧','Rapor hafalan'],['peringkat','☆','Peringkat']]]];
 function roleUI(){
  document.body.dataset.role=activeRole; const admin=activeRole==='admin'; $('roleSidebar').hidden=!admin; $('roleDrawerBtn').hidden=!admin; if(!admin) document.body.classList.remove('role-drawer-open','role-collapsed');
@@ -3896,7 +3981,7 @@ function roleUI(){
 }
 function renderAdminHome(){if(activeRole!=='admin')return;const tasks=appData.flatMap(s=>s.tasks||[]);$('roleAdminStats').innerHTML=[['Siswa',appData.length],['Kelas',new Set(appData.map(s=>s.classGrade)).size],['Setoran',tasks.length],['Menunggu review',tasks.filter(t=>t.status==='Menunggu Review').length]].map(([l,v])=>`<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700"><p class="text-sm">${l}</p><strong class="text-2xl text-emerald-700 dark:text-emerald-300">${v}</strong></div>`).join('');}
 async function loadPrivate(seq){try{const {doc,getDoc,collection,getDocs,query,where}=FB.m.fsM;const rows=await Promise.all(roleIds.map(async id=>{const snap=await getDoc(doc(FB.db,'studentViews',id));if(!snap.exists())return null;const d=snap.data();if(!d.student||d.student.id!==id)return null;const score=await getDoc(doc(FB.db,'scores',id));if(score.exists()){d.student.totalPoints=score.data().points||0;d.student.stars=Math.floor(d.student.totalPoints/30);d.student.taskPoints=score.data().taskPoints||0;}const q=await getDocs(query(collection(FB.db,'submissions'),where('studentId','==',id)));d.student.tasks=d.student.tasks||[];q.forEach(t=>{if(!d.student.tasks.some(x=>x.id===t.id))d.student.tasks.push({id:t.id,...t.data()});});return d;}));if(seq!==roleEpoch)return;appData=rows.filter(Boolean).map(d=>d.student);ABS={};rows.filter(Boolean).forEach(d=>{Object.entries(d.attendance||{}).forEach(([k,v])=>{const old=ABS[k]||{rows:{}};ABS[k]={...v,rows:{...old.rows,...v.rows}};});});privateNotes=[...new Map(rows.filter(Boolean).flatMap(d=>d.notes||[]).map(n=>[n.id,n])).values()];appConfig.taskNotes=[...(appConfig.taskNotes||[]).filter(n=>n.aud==='public'&&n.grade==='all'),...privateNotes];const first=rows.find(Boolean);if(first&&first.curr){xset(XK.curr,first.curr);xApplyCurr();}if(!appData.length)showToast('Data belum dipublikasikan oleh admin.','info');}catch(e){console.error(e);showToast('Data pribadi belum dapat dimuat. Hubungi admin.','error');}}
-async function publishPrivate(manual=false){if(!xCan()){if(manual)showToast('Data sekolah belum siap.','error');return;}const {doc,writeBatch,serverTimestamp}=FB.m.fsM;try{if(manual){await publishPublic(); const n=new Date();for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);await xLoadMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}}for(let i=0;i<appData.length;i+=100){const batch=writeBatch(FB.db);for(const st of appData.slice(i,i+100)){const attendance={};Object.entries(ABS).forEach(([k,v])=>{if(v.rows?.[st.id]||(+k.split('|')[1]===+st.classGrade&&v.hol?.on))attendance[k]={hol:v.hol||{},rows:v.rows?.[st.id]?{[st.id]:v.rows[st.id]}:{}};});batch.set(doc(FB.db,'studentViews',st.id),{student:clone(st),curr:xget(XK.curr,{}),attendance,notes:(appConfig.taskNotes||[]).filter(n=>noteApplies(n,st)&&!(n.aud==='public'&&n.grade==='all')),updatedAt:serverTimestamp()});}await batch.commit();}if(manual){$('roleSyncStatus').textContent='Publikasi selesai: '+appData.length+' siswa.';showToast('Data pribadi dipublikasikan.','success');}}catch(e){if(manual)showToast('Publikasi gagal: '+e.message,'error');else throw e;}}
+async function publishPrivate(manual=false){if(!xCan()){if(manual)showToast('Data sekolah belum siap.','error');return;}const {doc,writeBatch,serverTimestamp}=FB.m.fsM;try{if(manual){await publishPublic(); const n=new Date();for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);await xLoadMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}}for(let i=0;i<appData.length;i+=100){const batch=writeBatch(FB.db);for(const st of appData.slice(i,i+100)){const attendance={};Object.entries(ABS).forEach(([k,v])=>{if(v.rows?.[st.id]||(+k.split('|')[1]===+st.classGrade&&v.hol?.on))attendance[k]={hol:v.hol||{},rows:v.rows?.[st.id]?{[st.id]:v.rows[st.id]}:{}};});batch.set(doc(FB.db,'studentViews',st.id),{student:clone(st),curr:xget(XK.curr,{}),attendance,notes:(appConfig.taskNotes||[]).filter(n=>noteApplies(n,st)&&!(n.aud==='public'&&n.grade==='all')),updatedAt:serverTimestamp()});}await batch.commit();}await publishSharedProgress();if(manual){$('roleSyncStatus').textContent='Publikasi selesai: '+appData.length+' siswa.';showToast('Data pribadi dipublikasikan.','success');}}catch(e){if(manual)showToast('Publikasi gagal: '+e.message,'error');else throw e;}}
 async function submitPrivateVoice(){const id=roleIds[0],st=appData.find(s=>s.id===id),blob=recordedBlob,btn=$('btnSubmitVoiceTask');if(!st||!FB.user||!blob)return showToast('Rekam suara dan pastikan akun aktif.','error');if(!cloudinaryIsConfigured())return showToast('Penyimpanan audio belum dikonfigurasi. Rekaman belum dikirim.','error');const seq=roleEpoch;btn.disabled=true;try{const url=await uploadAudioToCloudinary(blob);if(seq!==roleEpoch)return;const {doc,collection,setDoc,serverTimestamp}=FB.m.fsM;const ref=doc(collection(FB.db,'submissions'));const task={studentId:id,title:$('recorderTaskTitle').value.trim().slice(0,200)||'Setoran Tugas Hafalan',status:'Menunggu Review',audioUrl:url,note:'',createdBy:FB.user.uid};await setDoc(ref,{...task,createdAt:serverTimestamp()});if(seq!==roleEpoch)return;(st.tasks||=[]).push({id:ref.id,...task});renderTugasList();discardRecording();$('recorderTaskTitle').value='';showToast('Setoran berhasil dikirim.','success');}catch(e){showToast('Setoran belum terkirim: '+e.message,'error');}finally{btn.disabled=false;}}
 async function importPrivateTasks(){if(!xCan())return showToast('Data sekolah belum siap.','error');try{const {collection,getDocs}=FB.m.fsM;const q=await getDocs(collection(FB.db,'submissions'));let n=0;q.forEach(d=>{const v=d.data(),st=appData.find(s=>s.id===v.studentId);if(!st)return;st.tasks||=[];if(st.tasks.some(t=>t.id===d.id))return;st.tasks.push({id:d.id,title:v.title,status:v.status,audioUrl:v.audioUrl,note:v.note});xAwardTask(st,d.id,v.title);n++;});if(!await xCloudSave(true))throw new Error('Penyimpanan data sekolah gagal');renderTugasList();renderAdminHome();$('roleSyncStatus').textContent=n+' setoran baru diproses.';}catch(e){showToast('Impor gagal: '+e.message,'error');}}
 const roleSwitchOriginal=window.switchTab;window.switchTab=function(id){const r=roleSwitchOriginal.apply(this,arguments);roleUI();return r;};
@@ -3911,7 +3996,7 @@ window.addEventListener('DOMContentLoaded',()=>{roleUI();});
  function lock(){clearTimeout(closeTimer);clearTimeout(welcomeTimer);gate.hidden=false;gate.classList.remove('entry-leaving');document.documentElement.classList.add('entry-locked');for(const el of document.body.children){if(el===gate||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!el.inert){el.inert=true;locked.add(el);}}}
  function controls(){submit.disabled=busy||!settled||!FB.ready;guest.disabled=busy||!settled;}
  function reveal(){if(!splashDone)return;if(verified||guestRequested&&settled&&!FB.user){enter();return;}splash.hidden=true;login.hidden=false;controls();}
- function enter(){if(gate.hidden||gate.classList.contains('entry-leaving'))return;opened=true;gate.classList.add('entry-leaving');closeTimer=setTimeout(()=>{gate.hidden=true;gate.classList.remove('entry-leaving');document.documentElement.classList.remove('entry-locked');locked.forEach(el=>el.inert=false);locked.clear();if(typeof xPillUpdate==='function')xPillUpdate();const h=document.querySelector('header button:not([hidden])');if(h)h.focus({preventScroll:true});welcomeTimer=setTimeout(()=>{if(gate.hidden&&!overlayOpen())tryWelcome();},350);},reduced()?0:260);}
+ function enter(){if(gate.hidden||gate.classList.contains('entry-leaving'))return;opened=true;gate.classList.add('entry-leaving');closeTimer=setTimeout(()=>{gate.hidden=true;gate.classList.remove('entry-leaving');document.documentElement.classList.remove('entry-locked');locked.forEach(el=>el.inert=false);locked.clear();if(typeof xPillUpdate==='function')xPillUpdate();const h=document.querySelector('header button:not([hidden])');if(h)h.focus({preventScroll:true});welcomeTimer=setTimeout(()=>{if(gate.hidden&&!overlayOpen())tryWelcome();},350);},reduced()?0:640);}
  function finishSplash(){if(splashDone)return;splashDone=true;reveal();if(!login.hidden&&!gate.hidden&&!verified)document.getElementById('entryEmail').focus({preventScroll:true});}
  window.entryAuthStart=function(){clearTimeout(watchdog);settled=false;verified=false;lock();status.textContent='Memeriksa hak akses akun…';controls();};
  window.entryAuthDone=function(){clearTimeout(watchdog);settled=true;busy=false;verified=!!FB.user&&['admin','student','parent'].includes(activeRole)&&(activeRole==='admin'||roleIds.length>0);if(verified){guestRequested=false;status.textContent='Akun terverifikasi.';}else if(FB.user){status.textContent='Akun belum memiliki hak akses sekolah. Masuk dengan akun lain atau lanjut sebagai tamu.';}else{status.textContent='Silakan masuk menggunakan akun sekolah.';if(opened&&!guestRequested)lock();}controls();reveal();};
@@ -3922,6 +4007,36 @@ window.addEventListener('DOMContentLoaded',()=>{roleUI();});
  retry.onclick=()=>location.reload();document.getElementById('entrySkip').onclick=finishSplash;
  gate.addEventListener('keydown',e=>{if(e.key==='Escape'&&!splashDone){finishSplash();return;}if(e.key!=='Tab')return;const items=[...gate.querySelectorAll('button,input')].filter(el=>!el.disabled&&!el.closest('[hidden]'));if(!items.length){e.preventDefault();return;}const a=items[0],b=items[items.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus();}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus();}});
  lock();setTimeout(finishSplash,reduced()?0:1350);watchdog=setTimeout(()=>{if(!settled){status.textContent='Pemeriksaan sesi belum selesai. Periksa koneksi atau muat ulang.';retry.hidden=false;}},12000);
+})();
+</script>
+<script id="xMotionJs">
+/* Penghubung animasi: tidak mengubah logika bawaan. Titik integrasi:
+   (1) #entryGate.entry-leaving → html.xm-reveal   (2) #roleSidebar[hidden] / body.role-drawer-open → .xm-open
+   (3) #roleSideLinks (render ulang) & switchTab → posisi #roleSideInd */
+(function(){
+  var rm=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;};
+  var root=document.documentElement, gate=document.getElementById('entryGate'), side=document.getElementById('roleSidebar'),
+      links=document.getElementById('roleSideLinks'), ind=document.getElementById('roleSideInd'), t1,t2;
+  // (1) konten utama muncul bertahap begitu gerbang mulai menutup
+  if(gate) new MutationObserver(function(){
+    if(gate.classList.contains('entry-leaving')&&!rm()){root.classList.add('xm-reveal');clearTimeout(t1);t1=setTimeout(function(){root.classList.remove('xm-reveal');},1300);}
+  }).observe(gate,{attributes:true,attributeFilter:['class']});
+  // (2) item sidebar masuk bertahap saat sidebar muncul / drawer dibuka
+  function openFx(){ if(!side||side.hidden||rm())return; side.classList.remove('xm-open'); void side.offsetWidth; side.classList.add('xm-open'); clearTimeout(t2); t2=setTimeout(function(){side.classList.remove('xm-open');},900); }
+  if(side){ new MutationObserver(function(){ if(!side.hidden){ openFx(); place(true);} }).observe(side,{attributes:true,attributeFilter:['hidden']}); }
+  var wasOpen=false; new MutationObserver(function(){ var on=document.body.classList.contains('role-drawer-open'); if(on&&!wasOpen){ openFx(); setTimeout(place,60);} wasOpen=on; }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  // (3) indikator aktif yang bergeser di sidebar admin
+  function place(instant){
+    if(!ind||!side||side.hidden)return; var b=links&&links.querySelector('button[aria-current=page]');
+    if(!b||!b.offsetWidth){ind.classList.remove('on');return;}
+    if(instant===true||!ind.classList.contains('on')) ind.classList.remove('ready');
+    ind.style.width=b.offsetWidth+'px'; ind.style.height=b.offsetHeight+'px'; ind.style.transform='translate3d('+b.offsetLeft+'px,'+b.offsetTop+'px,0)'; ind.classList.add('on');
+    if(!ind.classList.contains('ready')) requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.add('ready');});});
+  }
+  if(links) new MutationObserver(function(){place();}).observe(links,{childList:true});
+  ['resize','load'].forEach(function(e){window.addEventListener(e,function(){place(true);});});
+  new MutationObserver(function(){setTimeout(place,40);}).observe(document.body,{attributes:true,attributeFilter:['class']});   // role-collapsed
+  var o=window.switchTab; if(typeof o==='function') window.switchTab=function(){var r=o.apply(this,arguments); place(); return r;};
 })();
 </script>
 </body>
