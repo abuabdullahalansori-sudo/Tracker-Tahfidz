@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tracker Hafalan SD — SDI-ST IMAM SYAFI'I</title>
     <link id="favicon" rel="icon" type="image/jpeg" href="">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#047857">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <!-- Terapkan tema sebelum render agar tidak berkedip -->
     <script>
         (function () {
@@ -6783,5 +6788,12 @@ function fbWatchSubmissions() {
     };
   }
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('ServiceWorker gagal:', err));
+    });
+  }
 </script>
 </html>
